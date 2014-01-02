@@ -1,4 +1,4 @@
-perl5ic is a fork of [Perl 5](http://www.perl.org/) which improves the language while being fully backwards compatible.  It [improves](/wiki/Welcome-to-perl5ic---Perl-5-Improved/) on Perl 5 by embracing the concepts of objects and exceptions to make simple questions have simple answers.
+perl5ic is a fork of [Perl 5](http://www.perl.org/) which improves the language while being fully backwards compatible.  It [improves](wiki/Welcome-to-perl5ic---Perl-5-Improved/) on Perl 5 by embracing the concepts of objects and exceptions to make simple questions have simple answers.
 
 * Everything is an object (ie. you can call methods on anything).
 * Exceptions for core functions (ie. no more having to write "or die").
