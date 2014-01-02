@@ -30,6 +30,6 @@ The "c" also stands for "community".  perl5ic will improve on Perl 5 by experime
 
 perl5i::2 will remain.  Future development is yet to be determined.
 
-### Will perl5ic include <feature X>?
+### Will perl5ic include $feature?
 
 It will if [you propose it](https://github.com/evalEmpire/perl5ic/issues/new) and somebody makes it happen.
