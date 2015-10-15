@@ -1,3 +1,9 @@
+### My project uses Perl 5, how do I switch to Piledriver?
+
+Currently there is no stable release, but you can download, compile and install Piledriver just like Perl 5.
+
+Your existing Perl 5 code will run normally on Piledriver. If it doesn't, [please let us know](https://github.com/evalEmpire/piledriver/issues/new). You can convert your code to use Piledriver features (once we have some) a piece at time using the lexical `use piledriver` pragma.
+
 ### What's the relationship to Perl 5?
 
 Piledriver is a 100% backwards compatible fork of Perl 5.
@@ -44,8 +50,8 @@ perl5i::2 will remain.  Future development is yet to be determined.
 
 It will if [you propose it](https://github.com/evalEmpire/perl5ic/issues/new) and somebody makes it happen. A feature which is already implemented as a successful CPAN module has the best chance.
 
-### My project uses Perl 5, how do I switch to Piledriver?
+### Why the name Piledriver?
 
-Currently there is no stable release, but you can download, compile and install Piledriver just like Perl 5.
+It's a placeholder.
 
-Your existing Perl 5 code will run normally on Piledriver. If it doesn't, [please let us know](https://github.com/evalEmpire/piledriver/issues/new). You can convert your code to use Piledriver features (once we have some) a piece at time using the lexical `use piledriver` pragma.
+The idea is working in Perl 5 is like building on sand. You need to load dozens of CPAN modules to turn Perl 5 into a solid language for development like you have to drive piles deep into the Earth before you can build on sand. Piledriver aims to do that work for you so that out of the box you can just start coding.
