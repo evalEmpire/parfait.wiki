@@ -11,4 +11,4 @@ The goals are...
 * Produce stable, production-ready releases.
 * Enjoy ourselves while we do it.
 
-The name "piledriver" comes from the idea that working in Perl 5 is like building on a bad foundation. Before you can do anything, you have to load a bunch of CPAN modules to improve basic aspects of Perl 5. This is like a builder driving piles deep into the Earth to create a solid foundation to build on. This should not be necessary, piledriver aims to make Perl 5 a solid foundation to build on.
+Got questions? [We have answers](https://github.com/evalEmpire/piledriver/wiki/FAQ).
