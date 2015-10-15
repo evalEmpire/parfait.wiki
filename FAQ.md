@@ -43,3 +43,9 @@ perl5i::2 will remain.  Future development is yet to be determined.
 ### Will Piledriver include $feature?
 
 It will if [you propose it](https://github.com/evalEmpire/perl5ic/issues/new) and somebody makes it happen. A feature which is already implemented as a successful CPAN module has the best chance.
+
+### My project uses Perl 5, how do I switch to Piledriver?
+
+Currently there is no stable release, but you can download, compile and install Piledriver just like Perl 5.
+
+Your existing Perl 5 code will run normally on Piledriver. If it doesn't, [please let us know](https://github.com/evalEmpire/piledriver/issues/new). You can convert your code to use Piledriver features (once we have some) a piece at time using the lexical `use piledriver` pragma.
