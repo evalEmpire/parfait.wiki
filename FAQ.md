@@ -16,11 +16,11 @@ There isn't one.  Not formally.  We'll just steal ideas.
 
 ### Why not instead switch to $other_language?
 
-Piledriver is for people who like Perl 5, for whatever reason.  They'd just like an improved Perl 5.  It is also for people and projects who must work with Perl 5.
+Piledriver is for people who use Perl 5, they'd just like an improved Perl 5.  Maybe they like Perl 5.  Maybe they work on projects already written in Perl 5.  Maybe both?
 
 ### Isn't this going to split effort in the Perl community?
 
-We believe there are a great many excellent people who love Perl, and would like to contribute to Perl, but do not wish to go through the existing Perl 5 development process.  We intend to attract that population rather than from the existing Perl 5 core developers, but they're welcome too.
+We believe there are a great many excellent people who love Perl, and would like to contribute to Perl, but do not wish to go through the existing Perl 5 development process.  We intend to attract that population and build the community of who can work on the Perl 5 core.
 
 ### Will Piledriver be backwards compatible with new versions of Perl 5?
 
@@ -28,11 +28,11 @@ Yes.
 
 ### What about XS compatibility?
 
-As we get more aggressive with our changes that's going to be trickier, XS has *a lot* of undocumented beahviors. We may choose to patch critical CPAN modules that rely on undocumented XS features, as well as adding to XS porting mechanisms such as Devel::PPPort, than preserve them.
+As we get more aggressive with our changes that's going to be trickier, XS has *a lot* of undocumented behaviors. We may choose to patch critical CPAN modules that rely on undocumented XS features, as well as adding to XS porting mechanisms such as Devel::PPPort, than preserve them.
 
 ### How will you maintain backwards compatibility with Perl 5 while adding features?
 
-Piledriver features will be turned on using a mechanism similar to the `use v5.xx` pragma used by Perl 5.
+Perl 5 already does it with C<< use feature >> and C<< use v5.x >>. Piledriver will use the same mechanisms, but more aggressively. All Piledriver changes will be off by default. They can be turned on for selected blocks of code using something like a C<< use piledriver v1 >> pragma.
 
 ### Will Piledriver fork CPAN?
 
@@ -52,6 +52,8 @@ It will if [you propose it](https://github.com/evalEmpire/perl5ic/issues/new) an
 
 ### Why the name Piledriver?
 
-It's a placeholder.
-
 The idea is working in Perl 5 is like building on sand. You need to load dozens of CPAN modules to turn Perl 5 into a solid language for development like you have to drive piles deep into the Earth before you can build on sand. Piledriver aims to do that work for you so that out of the box you can just start coding.
+
+![Prestressed concrete pile driving operations (Pile driving operations in the Port of Tampa, Florida, United States) (public domain image)](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Pile_Driving_2.jpg/640px-Pile_Driving_2.jpg)
+
+Yeah, it's not the best.
