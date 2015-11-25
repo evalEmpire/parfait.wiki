@@ -40,11 +40,15 @@ Instead of `make` run `make miniperl`.
 
 Instead of `make test` run `make minitest`.
 
-## Adding, removing or changing the signature of a C function
+# Special considerations about C functions
 
-One does not simply walk into Mordor and one does not simply add a new C function to Perl.
+One does not simply walk into Mordor and one does not simply write C functions in Perl.
+
+## The `Perl_` prefix
 
 Non-static functions should be named with a `Perl_` prefix to avoid collisions with other functions.  They can usually be called without that prefix.  If you define `Perl_foo` you can call it as just `foo`... sometimes.
+
+## Adding, removing or changing the signature
 
 Adding, removing or changing the signature of a C function must also be reflected in [embed.fnc](https://github.com/evalEmpire/piledriver/blob/master/embed.fnc).  Then you must rebuild a bunch of header files with `make regen` and then rebuild.
 
