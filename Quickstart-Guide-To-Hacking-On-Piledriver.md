@@ -48,7 +48,7 @@ One does not simply walk into Mordor and one does not simply write C functions i
 
 Non-static functions should be named with a `Perl_` prefix to avoid collisions with other functions.  They can usually be called without that prefix.  If you define `Perl_foo` you can call it as just `foo`... sometimes.
 
-## Adding, removing or changing the signature
+## Adding or removing a function, or changing its signature
 
 Adding, removing or changing the signature of a C function must also be reflected in [embed.fnc](https://github.com/evalEmpire/piledriver/blob/master/embed.fnc).  Then you must rebuild a bunch of header files with `make regen` and then rebuild.
 
@@ -64,12 +64,16 @@ It's not a very friendly system. Sorry.
 
 ## pTHX_ and aTHX_
 
-These are magic macros for Perl's threading.  Rule of thumb is when declaring a function add pTHX_ in front of the signature.
+These are magic macros for Perl's threading.  Rule of thumb is when declaring a function add `pTHX_` in front of the signature.
 
     SV *Perl_foo(pTHX_ SV *stuff) {
         ...
     }
 
-When calling a `Perl_...` function add aTHX_ to the argument list.
+When calling a `Perl_...` function add `aTHX_` to the argument list.
 
     Perl_foo(aTHX_ things);
+
+If you call a `Perl_` function without the prefix, you don't need `aTHX_`.
+
+    foo(things);
