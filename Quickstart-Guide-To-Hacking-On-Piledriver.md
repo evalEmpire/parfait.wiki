@@ -8,7 +8,7 @@
 
 ## Configure
 
-Perl does not use the normal `configure` that other C programs use.  It uses `Configure` with completely different options.  Things like `--prefix` will not work.  A sparse list of options can be found in `INSTALL`.  The general configure command you want to run is...
+Perl does not use the normal `configure` that other C programs use.  It uses `Configure` with completely different options.  Things like `--prefix` will not work.  Instructions can be found scattered through [`INSTALL`](https://github.com/evalEmpire/piledriver/blob/master/INSTALL).  The general configure command you want to run is...
 
     ./Configure -des -Dusethreads
 
@@ -37,3 +37,33 @@ Instead of `make` run `make miniperl`.
 ### Test
 
 Instead of `make test` run `make minitest`.
+
+## Adding, removing or changing the signature of a C function
+
+One does not simply walk into Mordor and one does not simply add a new C function to Perl.
+
+Non-static functions should be named with a `Perl_` prefix to avoid collisions with other functions.  They can usually be called without that prefix.  If you define `Perl_foo` you can call it as just `foo`... sometimes.
+
+Adding, removing or changing the signature of a C function must also be reflected in [embed.fnc](https://github.com/evalEmpire/piledriver/blob/master/embed.fnc).  Then you must rebuild a bunch of header files with `make regen` and then rebuild.
+
+1. Add, remove or change the signature of a function.
+2. Reflect that change in embed.fnc.
+3. `make regen` and then `make` or `make miniperl`.
+
+This system takes care of generating header files for embedding Perl and for XS use.  It also adds an extra layer of argument checks on top of C's type system.  It also takes care of the `Perl_foo` to `foo` conversion.
+
+The documentation for what the various flags mean are is in `embed.fnc`.
+
+It's not a very friendly system. Sorry.
+
+## pTHX_ and aTHX_
+
+These are magic macros for Perl's threading.  Rule of thumb is when declaring a function add pTHX_ in front of the signature.
+
+    SV *Perl_foo(pTHX_ SV *stuff) {
+        ...
+    }
+
+When calling a `Perl_...` function add aTHX_ to the argument list.
+
+    Perl_foo(aTHX_ things);
