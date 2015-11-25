@@ -1,10 +1,12 @@
-## tl;dr
+# tl;dr
 
 1. `./Configure -des -Dusethreads` (configure with threads)
 2. `make` (build perl)
 3. `make test` or `make minitest` (confirm everything works)
 4. Make your change.
 5. `make test` or `make minitest`
+
+# perl
 
 ## Configure
 
@@ -26,7 +28,7 @@ Parallel testing can be used with `TEST_JOBS=N make test_harness`.  A good numbe
 
 Individual tests can be run with `./perl -Ilib t/blah.t`.
 
-## miniperl
+# miniperl
 
 Building all of Perl's standard libraries can take a while.  If you're working on core Perl functionality, you can build and test `miniperl`.  This can save a lot of time.
 
